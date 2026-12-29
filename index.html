@@ -26,9 +26,7 @@
   .mono{font-family:var(--mono)}
 
   /* ---------- 开场 ---------- */
-  .boot{
-    position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px;
-  }
+  .boot{position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px;}
   .boot::before{
     content:""; position:absolute; inset:0; pointer-events:none;
     background-image:
@@ -74,13 +72,8 @@
     content:""; position:absolute; inset:0; pointer-events:none; opacity:.25;
     background:repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px);
   }
-  .hint{
-    position:absolute; top:18px; right:20px; font-size:11px; color:var(--muted);
-    letter-spacing:.08em;
-  }
-  .backdrop{
-    position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
-  }
+  .hint{position:absolute; top:18px; right:20px; font-size:11px; color:var(--muted); letter-spacing:.08em;}
+  .backdrop{position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;}
   .backdrop-inner{position:relative; text-align:center; transform:translateY(-8px)}
   .backdrop .ring{
     position:absolute; left:50%; top:50%; border:1px solid rgba(56,189,248,.16); border-radius:50%;
@@ -92,18 +85,13 @@
     position:relative; font-family:var(--mono); font-size:clamp(38px, 6vw, 68px);
     letter-spacing:.28em; color:rgba(148,205,235,.09); font-weight:700; white-space:nowrap;
   }
-  .backdrop .sub{
-    position:relative; margin-top:10px; font-size:11px; letter-spacing:.5em; color:rgba(148,205,235,.2);
-  }
+  .backdrop .sub{position:relative; margin-top:10px; font-size:11px; letter-spacing:.5em; color:rgba(148,205,235,.2);}
   .win-body::-webkit-scrollbar{width:8px}
   .win-body::-webkit-scrollbar-thumb{background:rgba(56,189,248,.3); border:2px solid #071120}
   .win-body::-webkit-scrollbar-track{background:transparent}
-  .icons{
-    position:absolute; top:26px; left:22px; display:flex; flex-direction:column; gap:8px;
-    z-index:2;
-  }
+  .icons{position:absolute; top:26px; left:22px; display:flex; flex-direction:column; gap:8px; z-index:2;}
   .icon{
-    display:flex; align-items:center; gap:10px; width:168px; padding:8px 10px;
+    display:flex; align-items:center; gap:10px; width:176px; padding:8px 10px;
     background:transparent; border:1px solid transparent; color:var(--text); cursor:pointer;
     font-family:var(--sans); font-size:13px; text-align:left;
   }
@@ -146,6 +134,8 @@
     max-height:calc(100vh - 86px);
   }
   .window[hidden]{display:none}
+  .window.wide{width:min(940px, 94vw)}
+  .window.narrow{width:min(460px, 94vw)}
   .win-bar{
     display:flex; align-items:center; justify-content:space-between; gap:10px;
     padding:8px 10px; cursor:grab; user-select:none;
@@ -161,8 +151,7 @@
   .win-btns button:hover{background:rgba(239,68,68,.28); border-color:rgba(239,68,68,.6); color:#fff}
   .win-body{overflow:auto; padding:18px 20px 22px; font-size:13px; line-height:1.65}
 
-  /* 携程窗口内容 */
-  #win-ctrip{width:min(940px, 94vw)}
+  /* 窗口内容 */
   .hero{display:flex; gap:14px; align-items:center; margin-bottom:16px; flex-wrap:wrap}
   .hero-logo{
     width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center;
@@ -172,10 +161,7 @@
   .hero h2{margin:0; font-size:20px; letter-spacing:.02em}
   .hero .role{color:var(--cyan); font-size:13px; margin-top:2px}
   .chips{display:flex; gap:8px; flex-wrap:wrap; margin-left:auto}
-  .chip{
-    font-size:11px; padding:4px 9px; border:1px solid var(--line); color:var(--muted);
-    background:rgba(34,211,238,.05); letter-spacing:.04em;
-  }
+  .chip{font-size:11px; padding:4px 9px; border:1px solid var(--line); color:var(--muted); background:rgba(34,211,238,.05); letter-spacing:.04em;}
   .chip b{color:var(--text); font-weight:600}
   .sec{border-top:1px solid var(--line); padding-top:14px; margin-top:14px}
   .sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:10px}
@@ -200,38 +186,26 @@
   .stat{border:1px solid var(--line); padding:12px; background:rgba(56,189,248,.04)}
   .stat b{display:block; font-size:22px; color:#eaf7ff; letter-spacing:.01em; line-height:1.1}
   .stat span{display:block; font-size:11px; color:var(--muted); margin-top:5px}
-  .quote{
-    border-left:2px solid var(--cyan); padding:8px 12px; background:rgba(34,211,238,.05);
-    color:#cfe7f7; font-size:12.5px;
-  }
+  .quote{border-left:2px solid var(--cyan); padding:8px 12px; background:rgba(34,211,238,.05); color:#cfe7f7; font-size:12.5px;}
   .win-foot{display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:12px; border-top:1px solid var(--line)}
   .win-foot a{color:var(--cyan); text-decoration:none; font-size:12px}
   .win-foot a:hover{text-decoration:underline}
   .win-foot .muted{font-size:11px; color:var(--muted)}
 
-  /* 轻量窗口 */
-  #win-project{width:min(620px,94vw)}
-  #win-agents{width:min(620px,94vw)}
-  #win-data{width:min(560px,94vw)}
-  #win-contact{width:min(460px,94vw)}
-  .kv{display:grid; grid-template-columns:96px 1fr; gap:6px 12px; font-size:12.5px}
-  .kv dt{color:var(--muted)} .kv dd{margin:0}
-  .btn-link{
-    display:inline-block; margin-top:10px; padding:6px 12px; font-size:12px; color:#02121c;
-    background:linear-gradient(90deg,var(--cyan),#60a5fa); text-decoration:none; font-weight:600;
-  }
+  #win-contact .kv{display:grid; grid-template-columns:96px 1fr; gap:6px 12px; font-size:12.5px}
+  #win-contact .kv dt{color:var(--muted)} #win-contact .kv dd{margin:0}
+  .btn-link{display:inline-block; margin-top:10px; padding:6px 12px; font-size:12px; color:#02121c; background:linear-gradient(90deg,var(--cyan),#60a5fa); text-decoration:none; font-weight:600;}
 
   /* ---------- 移动端：把桌面变成列表 ---------- */
   @media (max-width:760px){
     body{overflow:auto}
     .desktop{position:relative; min-height:100vh; padding-bottom:60px; overflow:visible}
     .hint{display:none}
-    .icons{
-      position:static; padding:16px 14px 6px; display:grid; grid-template-columns:1fr 1fr; gap:8px;
-    }
+    .backdrop{display:none}
+    .icons{position:static; padding:16px 14px 6px; display:grid; grid-template-columns:1fr 1fr; gap:8px;}
     .icon{width:auto; background:rgba(13,28,51,.6); border-color:var(--line)}
     .tb-brand{display:none}
-    .window, #win-ctrip, #win-project, #win-agents, #win-data, #win-contact{
+    .window, .window.wide, .window.narrow, #win-contact{
       position:fixed; left:0!important; top:0!important; width:100vw!important; height:calc(100vh - 42px)!important;
       max-height:none; z-index:60; transform:none!important;
     }
@@ -273,14 +247,17 @@
 
   <div class="icons" id="icons">
     <button class="icon pulse" data-win="ctrip"><span class="glyph">✈</span><span>携程 · 体验</span></button>
+    <button class="icon" data-win="wedding"><span class="glyph">❀</span><span>婚礼纪 · 婚宴 KOS</span></button>
+    <button class="icon" data-win="netease"><span class="glyph">✦</span><span>网易 · 小蜜蜂拉新</span></button>
+    <button class="icon" data-win="watsons"><span class="glyph">✚</span><span>屈臣氏 · O+O</span></button>
     <button class="icon" data-win="project"><span class="glyph">◎</span><span>行程体检 · AI 产品</span></button>
     <button class="icon" data-win="agents"><span class="glyph">⚙</span><span>Agent 工具</span></button>
     <button class="icon" data-win="data"><span class="glyph">▤</span><span>数据面板</span></button>
     <button class="icon" data-win="contact"><span class="glyph">✉</span><span>联系我</span></button>
   </div>
 
-  <!-- 携程（完整版） -->
-  <section class="window" id="win-ctrip" data-title="携程 · CTrip" hidden>
+  <!-- ============ 携程（完整版） ============ -->
+  <section class="window wide" id="win-ctrip" data-title="携程 · CTrip" hidden>
     <header class="win-bar">
       <span class="win-title mono">EXPERIENCE 01 / CTRIP</span>
       <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
@@ -350,72 +327,426 @@
     </div>
   </section>
 
-  <!-- 行程体检 -->
-  <section class="window" id="win-project" data-title="行程体检" hidden>
+  <!-- ============ 婚礼纪 ============ -->
+  <section class="window wide" id="win-wedding" data-title="婚礼纪 · Hunliji" hidden>
     <header class="win-bar">
-      <span class="win-title mono">WORKS / ITINERARY CHECKUP</span>
+      <span class="win-title mono">EXPERIENCE 02 / HUNLIJI</span>
       <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
     </header>
     <div class="win-body">
-      <h2 style="margin:0 0 4px;font-size:18px">行程体检 Web App</h2>
-      <p class="lead">把旅行攻略整段贴进来，30 秒验出误机、暴走、超预算，并给出改法。2026 Qoder 高校创造力大赛（阿里云 × 英伟达）LifeHack 赛道，3 人团队，我负责产品定义、AI 链路与上线。</p>
-      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
-        <div class="stat"><b>30s</b><span>短帖 2–4 秒出报告</span></div>
-        <div class="stat"><b>45/25/30</b><span>时间 / 体力 / 预算 权重</span></div>
-        <div class="stat"><b>59 分</b><span>基准行程回归口径</span></div>
+      <div class="hero">
+        <div class="hero-logo">婚</div>
+        <div>
+          <h2>婚礼纪（杭州火烧云科技有限公司）</h2>
+          <div class="role">AIGC 内容营销运营（小红书）· 婚宴 KOS 矩阵</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">2026.05 — 2026.08</span>
+          <span class="chip mono">15 城 <b>40+</b> 账号</span>
+          <span class="chip mono">杭州</span>
+        </div>
       </div>
-      <p class="lead" style="margin-top:12px">「抽取交给模型、判分交给规则」三段式流水线：模型只负责把自由文本抽成结构化行程，评分是纯函数；缺项自动按比例重分配权重，补齐的时间标注「系统补充」。</p>
-      <div class="win-foot" style="margin-top:14px">
-        <span class="muted mono">PRD · 验收标准 · 失败态设计</span>
-        <a href="https://chenrui-portfolio.netlify.app/project-itinerary.html" target="_blank" rel="noopener">查看项目详情 →</a>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>业务背景<em>CONTEXT</em></h3></div>
+        <p class="lead">婚宴场地全域获客：个人直接运营 15 城 KOS 账号矩阵，账号标签统一为「婚礼纪-婚宴 KOS」，覆盖北京 / 上海 / 成都 / 杭州 / 深圳 / 广州 / 南京 / 武汉 / 西安 / 长沙 / 苏州 / 无锡 / 宁波 / 常州 / 天津。</p>
+        <div class="goals">
+          <div class="goal"><div class="k mono">GOAL 01 · 规模</div><div class="a">15 城 / 40+ 账号矩阵，月曝光 100 万+、月入库客资 200+。</div></div>
+          <div class="goal"><div class="k mono">GOAL 02 · 产能</div><div class="a">单人支撑 15 城内容供给，周均 100+ 篇，必须靠 AI 提效。</div></div>
+          <div class="goal"><div class="k mono">GOAL 03 · 转化</div><div class="a">从曝光到线索：把「能看」变成「能转」，线索环比 +25%。</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>工作职责<em>RESPONSIBILITIES</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>AI 内容 Workflow</h4><p>搭建「选题→素材→AI 文案→AI 制图→合规→复盘」6 节点 SOP，沉淀 24 套 Prompt 与 12 套信息图模板，单篇 2 小时→15 分钟、人效 ×8。</p></div>
+          <div class="card"><h4>矩阵与账号分层</h4><p>按 A+ / B+ / C+ 三级给 40+ 账号分层（14 / 20 / 12）：A+ 资源倾斜继续放大，B+ 优化钩子，C+ 停量审计改版。</p></div>
+          <div class="card"><h4>连锁品牌商务拓展</h4><p>对接连锁酒店集团各地门店负责人，跑通「资质收集→资源位沟通→上架」全流程，推动 2 家集团完成平台入驻与商品上架。</p></div>
+          <div class="card"><h4>用户转化优化</h4><p>搭「曝光→点击→互动→留资」漏斗，定位高曝光低转化账号，优化 CTA 与引流话术；留资量环比 +25%。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>挑战与动作<em>CHALLENGES &amp; ACTIONS</em></h3></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>单人支撑 15 城矩阵的内容供给，产能是瓶颈</div><div class="x"><b>ACTION</b>搭 6 节点 AI 内容 SOP（选题→素材→文案→制图→合规→复盘）+ 24 套 Prompt + 12 套信息图模板，单篇 2 小时→15 分钟、人效 ×8</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>商家入驻链路断点多、门店资料散乱</div><div class="x"><b>ACTION</b>对接连锁酒店集团各地门店负责人，跑通「资质收集→资源位沟通→上架」全流程，2 家集团完成入驻与商品上架</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>内容有流量但转化承接差，曝光涨、客资没跟上</div><div class="x"><b>ACTION</b>建「曝光→点击→互动→留资」漏斗定位高曝光低转化账号；统一评论区引导话术与私信关键词，留资量环比 +25%</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>工作成果<em>OUTCOMES</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>100 万+</b><span>矩阵月曝光（40+ 账号 · 15 城）</span></div>
+          <div class="stat"><b>200+</b><span>月入库客资</span></div>
+          <div class="stat"><b>×8</b><span>内容人效（单篇 2h→15min）</span></div>
+          <div class="stat"><b>+25%</b><span>留资量环比提升</span></div>
+          <div class="stat"><b>9181</b><span>矩阵 TOP1 爆款互动（5 种模型跨 7 城验证）</span></div>
+          <div class="stat"><b>244</b><span>赞藏 · 长沙 0→1 账号 2 周冷启动</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>工作反思<em>REFLECTION</em></h3></div>
+        <div class="quote">AI 的杠杆在流程而不在工具：把选题、素材、文案、制图、合规、复盘六步定死，提效才能复制到 15 个城市；省下的时间拿去做分层与转化承接。</div>
+      </div>
+
+      <div class="win-foot">
+        <span class="muted mono">完整图文版见原站</span>
+        <a href="https://chenrui-portfolio.netlify.app/wedding.html" target="_blank" rel="noopener">查看完整案例 →</a>
       </div>
     </div>
   </section>
 
-  <!-- Agent 工具 -->
-  <section class="window" id="win-agents" data-title="Agent 工具" hidden>
+  <!-- ============ 网易 ============ -->
+  <section class="window wide" id="win-netease" data-title="网易 · 小蜜蜂" hidden>
     <header class="win-bar">
-      <span class="win-title mono">WORKS / AGENTS</span>
+      <span class="win-title mono">EXPERIENCE 03 / NETEASE</span>
       <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
     </header>
     <div class="win-body">
-      <p class="lead">两个自研小工具，把每天重复的运营动作转成自动化。</p>
-      <div class="grid2">
-        <div class="card"><h4>评论巡检 Agent</h4><p>30 个账号每日 2 次采集评论与置顶状态，LLM 按 P0 / P1 / P2 分级并生成回复草稿，敏感回复人工确认后发布。</p></div>
-        <div class="card"><h4>投流自助检查台</h4><p>拖入聚光 CSV 自动出换端清单、复盘与高潜词，纯本地计算、不上传数据，团队可自助使用。</p></div>
+      <div class="hero">
+        <div class="hero-logo">网</div>
+        <div>
+          <h2>网易传媒科技（北京）有限公司</h2>
+          <div class="role">校园用户增长内容运营（线上）· 小蜜蜂 App</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">2026.03 — 2026.07</span>
+          <span class="chip mono">小红书 + 小蜜蜂 双渠道</span>
+          <span class="chip mono">线上</span>
+        </div>
       </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>业务背景<em>CONTEXT</em></h3></div>
+        <p class="lead">负责小蜜蜂 App 网页端内容，以 App 内置「大厂内推」为核心卖点做拉新。校园求职信息分散在多个平台，需要把人从内容引到 App 注册。</p>
+        <div class="goals">
+          <div class="goal"><div class="k mono">GOAL 01 · 拉新</div><div class="a">用「大厂内推」卖点把内容流量导到 App 注册，引流 400+ 应届生。</div></div>
+          <div class="goal"><div class="k mono">GOAL 02 · 内容</div><div class="a">小红书 + 小蜜蜂双渠道内容策略，产出 100+ 篇内推与岗位解读笔记。</div></div>
+          <div class="goal"><div class="k mono">GOAL 03 · 承接</div><div class="a">社群 + 内推流程承接，让注册的人留下来并完成内推。</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>工作职责<em>RESPONSIBILITIES</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>社媒内容策略与用户增长</h4><p>制定小红书 + 小蜜蜂双渠道内容策略，以 App 内置「大厂内推」为核心卖点，产出 100+ 篇内推与岗位解读笔记，阅读 4 万+、引流 400+ 应届生注册。</p></div>
+          <div class="card"><h4>增长复盘与素材沉淀</h4><p>按笔记维度追踪曝光→阅读→注册，定位高阅读低转化的选题，调整标题与引流钩子；把高转化标题、封面沉淀成模板库，复用到后续笔记与社群转发。</p></div>
+          <div class="card"><h4>私域与社群 SOP</h4><p>搭建 300+ 人高校社群并设计 5 阶段运营 SOP：社群月增 25%、活跃度 45%+。</p></div>
+          <div class="card"><h4>内推流程标准化</h4><p>设计「简历-筛选-提交」流程 SOP，完成 300+ 份内推，转化 +40%。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>挑战与动作<em>CHALLENGES &amp; ACTIONS</em></h3></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>求职信息分散在多个平台，用户不知道去哪投</div><div class="x"><b>ACTION</b>小红书 + 小蜜蜂双渠道运营，以 App 内置「大厂内推」为核心卖点做拉新，产出 100+ 篇内推与岗位解读笔记</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>内容有阅读，但高阅读低转化</div><div class="x"><b>ACTION</b>按笔记维度追踪曝光→阅读→注册，定位低转化选题，调整标题与引流钩子；高转化标题、封面沉淀成模板库</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>内推流程无标准，社群从零起步</div><div class="x"><b>ACTION</b>搭建 300+ 人高校社群 + 5 阶段 SOP（月增 25%、活跃 45%+）；设计简历-筛选-提交流程 SOP，完成 300+ 份内推</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>工作成果<em>OUTCOMES</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>100+ 篇</b><span>内推与岗位解读笔记</span></div>
+          <div class="stat"><b>4 万+</b><span>笔记阅读量</span></div>
+          <div class="stat"><b>400+</b><span>应届生注册（App 拉新）</span></div>
+          <div class="stat"><b>300+ 人</b><span>高校社群</span></div>
+          <div class="stat"><b>45%+</b><span>社群活跃度（月增 25%）</span></div>
+          <div class="stat"><b>+40%</b><span>内推转化（300+ 份内推）</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>工作反思<em>REFLECTION</em></h3></div>
+        <div class="quote">拉新不是发更多笔记，是把「为什么来注册」讲到点上——小蜜蜂 App 内置的「大厂内推」，就是那个让人点进来的钩子。</div>
+      </div>
+
       <div class="win-foot">
-        <span class="muted mono">HITL · 增量处理 · 审计留痕</span>
+        <span class="muted mono">小蜜蜂 App · 校园求职</span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 屈臣氏 ============ -->
+  <section class="window wide" id="win-watsons" data-title="屈臣氏 · O+O" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">EXPERIENCE 04 / WATSONS</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <div class="hero">
+        <div class="hero-logo">屈</div>
+        <div>
+          <h2>屈臣氏集团</h2>
+          <div class="role">市场营销实习生 · 线下渠道与 O+O 会员私域</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">2025.09 — 2026.01</span>
+          <span class="chip mono">O+O 会员私域</span>
+          <span class="chip mono">美妆零售</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>业务背景<em>CONTEXT</em></h3></div>
+        <p class="lead">屈臣氏的 O+O（线上线下一体）模式：线下门店与线上会员、社群联动做用户运营；大促节点需要对接品牌与供应商协同货盘与资源位。</p>
+        <div class="goals">
+          <div class="goal"><div class="k mono">GOAL 01 · 线下</div><div class="a">门店促销执行、陈列与效期核查，把一线反馈带回策略。</div></div>
+          <div class="goal"><div class="k mono">GOAL 02 · 会员</div><div class="a">整合门店流量，用 RFM 分层做会员私域与社群运营。</div></div>
+          <div class="goal"><div class="k mono">GOAL 03 · 大促</div><div class="a">对接品牌与供应商做货盘选型、资源位协调与上架。</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>工作职责<em>RESPONSIBILITIES</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>线下渠道营销落地</h4><p>走访门店、跟进品牌促销执行，核查陈列与库存效期，协助落地主题营销活动，收集一线反馈反哺策略。</p></div>
+          <div class="card"><h4>O+O 会员私域运营</h4><p>整合门店流量资源，基于 RFM 划分 4 类用户画像并输出《分层营销手册》；迭代会员推送与社群玩法。</p></div>
+          <div class="card"><h4>大促营销与供应商协同</h4><p>大促阶段对接品牌与供应商，推进货盘选型、资源位协调、备货上架；对线上线下方案做 A/B 测试迭代。</p></div>
+          <div class="card"><h4>效果验证</h4><p>选品匹配度 82%、复购率 68%；社群活跃率 15%→35%、GMV 占比 25%；测试组转化率 28%、ROI 1:5.8。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>挑战与动作<em>CHALLENGES &amp; ACTIONS</em></h3></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>门店促销执行散、一线反馈难沉淀</div><div class="x"><b>ACTION</b>走访门店核查陈列与库存效期，跟进品牌促销执行，收集一线反馈反哺策略</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>会员分层粗放，推送和选品靠感觉</div><div class="x"><b>ACTION</b>基于 RFM 划分 4 类用户画像 + 输出《分层营销手册》；选品匹配度 82%、复购率 68%</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>大促协同多，线上线下方案没验证</div><div class="x"><b>ACTION</b>对接品牌与供应商推进货盘选型、资源位协调、备货上架；线上线下做 A/B 测试迭代，测试组转化 28%、ROI 1:5.8</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>工作成果<em>OUTCOMES</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>4 类</b><span>RFM 用户画像（输出《分层营销手册》）</span></div>
+          <div class="stat"><b>82%</b><span>选品匹配度</span></div>
+          <div class="stat"><b>68%</b><span>会员复购率</span></div>
+          <div class="stat"><b>15%→35%</b><span>社群活跃率</span></div>
+          <div class="stat"><b>25%</b><span>社群 GMV 占比</span></div>
+          <div class="stat"><b>1:5.8</b><span>A/B 测试 ROI（测试组转化 28%）</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>工作反思<em>REFLECTION</em></h3></div>
+        <div class="quote">线下与线上不是两套动作：门店流量是会员私域的入口，RFM 分层是把它们串起来的那根线。</div>
+      </div>
+
+      <div class="win-foot">
+        <span class="muted mono">O+O · 会员私域 · 大促协同</span>
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 行程体检 ============ -->
+  <section class="window wide" id="win-project" data-title="行程体检 Web App" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">WORKS 01 / ITINERARY CHECKUP</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <div class="hero">
+        <div class="hero-logo">检</div>
+        <div>
+          <h2>行程体检 Web App</h2>
+          <div class="role">AI 产品 · 2026 Qoder 高校创造力大赛 · 3 人团队，我负责产品定义、AI 链路与上线</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">2026.11 — 至今</span>
+          <span class="chip mono">LifeHack 赛道</span>
+          <span class="chip mono">阿里云 × 英伟达</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>业务背景<em>CONTEXT</em></h3></div>
+        <p class="lead">攻略「看着能走、走起来会崩」——误机、单日暴走、预算超标往往到出发前夜才暴露。市场上 AI 生成攻略已是红海，改做「审已有攻略」：把一段攻略贴进来，30 秒给出可执行性体检。</p>
+        <div class="goals">
+          <div class="goal"><div class="k mono">GOAL 01 · 30 秒出报告</div><div class="a">短文本 2–4 秒，长帖约 30 秒，长文本也给出可读的失败态。</div></div>
+          <div class="goal"><div class="k mono">GOAL 02 · 三维评分</div><div class="a">时间 45% / 体力 25% / 预算 30%，缺项按比例重分配并明示权重。</div></div>
+          <div class="goal"><div class="k mono">GOAL 03 · 可解释</div><div class="a">每个风险点附原文依据 + 改法 + 代价，不替用户做决定。</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>工作职责<em>RESPONSIBILITIES</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>需求调研与产品定义</h4><p>判断「AI 生成攻略」已是红海，改做「审已有攻略」；输出 PRD（目标用户 / 优先级 / 验收标准）推动落地。</p></div>
+          <div class="card"><h4>产品设计 · AI 链路</h4><p>设计「抽取交给模型、判分交给规则」三段式流水线；缺数据自动重分配并明示权重。</p></div>
+          <div class="card"><h4>功能迭代与体验优化</h4><p>定位 31 秒超时原因，换非思考模型把短文本降到 2–4 秒；把报错改成可读的失败态。</p></div>
+          <div class="card"><h4>上线与验证</h4><p>Qoder Sites 公网上线；以固定基准行程 59 分作为回归口径，防止改一处崩一片。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>挑战与动作<em>CHALLENGES &amp; ACTIONS</em></h3></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>上线后单次体检 31 秒，被前端超时中止</div><div class="x"><b>ACTION</b>定位到思考型模型推理占 3696 token → 换非思考模型：短文本 2–4 秒、长帖约 30 秒</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>模型会编钟点，直接让它打分不可信</div><div class="x"><b>ACTION</b>判分不交给模型：规则纯函数判分，同一输入两次判定结果一致；模型只负责抽取与起草建议</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>攻略缺失时间等信息，又不能编</div><div class="x"><b>ACTION</b>按常识补齐并明确标注「系统补充」；缺数据不凑分，权重按剩余维度重分配</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>工作成果<em>OUTCOMES</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>30s</b><span>长帖出报告（短帖 2–4 秒）</span></div>
+          <div class="stat"><b>59 分</b><span>基准行程回归口径</span></div>
+          <div class="stat"><b>3 维</b><span>时间 / 体力 / 预算</span></div>
+          <div class="stat"><b>13 种</b><span>货币自动换算</span></div>
+          <div class="stat"><b>2 级</b><span>风险：会崩 / 会难受</span></div>
+          <div class="stat"><b>20 分钟</b><span>实测大阪行程「值机已截止、晚 20 分钟」</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>工作反思<em>REFLECTION</em></h3></div>
+        <div class="quote">判分不交给模型——模型会编时间，规则不会。幻觉风险全部挡在抽取这一层；产品的口碑，往往由它承认「算不准」的方式决定。</div>
+      </div>
+
+      <div class="win-foot">
+        <span class="muted mono">线上体验 · 完整项目页</span>
+        <span>
+          <a href="https://itinerary-checkup-9e6bc4yeayt.qoder.zone/" target="_blank" rel="noopener">打开线上体验 →</a>
+          &nbsp;&nbsp;
+          <a href="https://chenrui-portfolio.netlify.app/project-itinerary.html" target="_blank" rel="noopener">项目详情 →</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Agent 工具 ============ -->
+  <section class="window wide" id="win-agents" data-title="Agent 工具" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">WORKS 02 / AGENTS</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <div class="hero">
+        <div class="hero-logo">A</div>
+        <div>
+          <h2>自研 Agent 工具</h2>
+          <div class="role">Agentic Workflow · RPA · LLM</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">2 个工具</span>
+          <span class="chip mono">把每天人肉反复判断的事自动化</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>业务背景<em>CONTEXT</em></h3></div>
+        <p class="lead">两个自研工具，都是把「每天要人肉反复判断的事」变成定时执行、可复核、可交接的系统。</p>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>做了什么<em>WHAT</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>小红书评论区智能巡检系统</h4><p>30 个矩阵账号的评论巡检自动化：P0 / P1 / P2 分级识别负面与提问、按周受控做路人互评、逐号检查最新笔记是否缺自评。每天 10:00 / 18:00 自动执行并推送飞书。</p></div>
+          <div class="card"><h4>机票投流自助检查台</h4><p>把两张飞书表格拖进浏览器，自动输出今日换端清单、计划维度复盘与内容高潜词；缺口 = 搜索指数 ÷ 内容量。纯前端计算，数据不上传服务器，团队可自助使用。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>挑战与动作<em>CHALLENGES &amp; ACTIONS</em></h3></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>30 个账号评论区靠人工翻，漏检且响应慢</div><div class="x"><b>ACTION</b>每天 2 次定时采集 + LLM 分级出回复草稿；首轮即发现 17 个账号缺失置顶自评并推动补齐</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>投放复盘靠手工统计，耗时且易错</div><div class="x"><b>ACTION</b>做成自助检查台：2 张表拖入即算、3 个功能模块、本地计算、0 上传服务器</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>工作成果<em>OUTCOMES</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>30 个</b><span>账号覆盖</span></div>
+          <div class="stat"><b>2 次/天</b><span>定时执行（10:00 / 18:00）</span></div>
+          <div class="stat"><b>17 个</b><span>首轮查出缺自评的账号</span></div>
+          <div class="stat"><b>3 个</b><span>检查台功能模块</span></div>
+          <div class="stat"><b>2 表</b><span>拖入即算</span></div>
+          <div class="stat"><b>0</b><span>数据上传服务器</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>工作反思<em>REFLECTION</em></h3></div>
+        <div class="quote">重复动作交给规则和 Agent：模型负责抽取和起草，判断留给规则与人（HITL）；工具要可复核、可交接，团队才敢用。</div>
+      </div>
+
+      <div class="win-foot">
+        <span class="muted mono">评论巡检 · 投流检查台</span>
         <a href="https://chenrui-portfolio.netlify.app/agents.html" target="_blank" rel="noopener">查看 Agent 页 →</a>
       </div>
     </div>
   </section>
 
-  <!-- 数据面板 -->
-  <section class="window" id="win-data" data-title="数据面板" hidden>
+  <!-- ============ 数据面板 ============ -->
+  <section class="window wide" id="win-data" data-title="数据面板" hidden>
     <header class="win-bar">
-      <span class="win-title mono">DATA PANEL</span>
+      <span class="win-title mono">DATA / MATRIX REVIEW</span>
       <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
     </header>
     <div class="win-body">
-      <p class="lead">几组来自简历的关键数字。</p>
-      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
-        <div class="stat"><b>100W+</b><span>矩阵月均曝光</span></div>
-        <div class="stat"><b>×8</b><span>AI 内容 Workflow 人效提升</span></div>
-        <div class="stat"><b>+25%</b><span>留资量环比提升</span></div>
-        <div class="stat"><b>+40%</b><span>内推转化提升</span></div>
-        <div class="stat"><b>68%</b><span>会员复购率</span></div>
-        <div class="stat"><b>1:5.8</b><span>A/B 测试组 ROI</span></div>
+      <div class="hero">
+        <div class="hero-logo">▤</div>
+        <div>
+          <h2>矩阵数据复盘</h2>
+          <div class="role">15 城 KOS 矩阵 · 40+ 账号 · 6 月 vs 7 月 W1</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">周度追踪</span>
+          <span class="chip mono">A+ / B+ / C+ 分层</span>
+        </div>
       </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>矩阵规模<em>SCALE</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>100 万+</b><span>6 月曝光（7 月 W1：21 万+）</span></div>
+          <div class="stat"><b>200+</b><span>6 月入库客资（7 月 W1：19+）</span></div>
+          <div class="stat"><b>~12%</b><span>平均点击率</span></div>
+          <div class="stat"><b>+25%</b><span>矩阵线索环比</span></div>
+          <div class="stat"><b>70%</b><span>达人渠道转化率</span></div>
+          <div class="stat"><b>5.6 万元</b><span>单笔成交</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>账号分层<em>TIERS</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>A+ · 14 个账号</h4><p>内容精准、标题公式跑通、曝光能转客资 → 继续放大、资源倾斜。</p></div>
+          <div class="card"><h4>B+ · 20 个账号</h4><p>有产出但流量或转化没拉满 → 优化钩子、补转化链路。</p></div>
+          <div class="card"><h4>C+ · 12 个账号</h4><p>产出偏低，或低曝光、或高流量不转化 → 停止加量、内容审计与改版。</p></div>
+          <div class="card"><h4>0→1 孵化</h4><p>长沙本地生活推荐官：2 周发布 15 篇本地化内容，累计 244 赞藏，验证「本地化 + 情感共鸣」模型。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>问题诊断<em>DIAGNOSIS</em></h3></div>
+        <div class="chal"><div class="c"><b>能看不能转</b>曝光 +9.5%、互动 +20.1%，但客资腰斩 −50%</div><div class="x"><b>根因</b>① 评论区引导缺失；② 转化链路断裂（私信关键词 / 主页承接未配置）；③ 标杆账号回落需复盘爆款动作</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>统一动作<em>ACTIONS</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>评论区</h4><p>固定话术：「扣1发你【城市】婚宴场地清单」。</p></div>
+          <div class="card"><h4>私信</h4><p>自动回复关键词：价格 / 场地 / 推荐。</p></div>
+          <div class="card"><h4>主页</h4><p>简介突出「可咨询、可推荐、可匹配」。</p></div>
+          <div class="card"><h4>结果</h4><p>矩阵线索环比 +25%；达人渠道转化率 70%；单笔成交 5.6 万元。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>复盘方法<em>METHOD</em></h3></div>
+        <div class="quote">周度追踪 + 曝光→点击→互动→线索漏斗 + A+/B+/C+ 三级分层：先看哪一层掉链子，再决定加量还是改版。</div>
+      </div>
+
       <div class="win-foot">
-        <span class="muted mono">口径见各案例页</span>
+        <span class="muted mono">数据复盘 · 周度追踪</span>
         <a href="https://chenrui-portfolio.netlify.app/data.html" target="_blank" rel="noopener">查看数据页 →</a>
       </div>
     </div>
   </section>
 
-  <!-- 联系我 -->
-  <section class="window" id="win-contact" data-title="联系我" hidden>
+  <!-- ============ 联系我 ============ -->
+  <section class="window narrow" id="win-contact" data-title="联系我" hidden>
     <header class="win-bar">
       <span class="win-title mono">CONTACT</span>
       <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
@@ -426,6 +757,7 @@
         <dt>邮箱</dt><dd>2801506588@qq.com</dd>
         <dt>坐标</dt><dd>上海 · 2027 届本科 · 可随时到岗</dd>
         <dt>GitHub</dt><dd><a href="https://github.com/ruichenniubi666" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/ruichenniubi666</a></dd>
+        <dt>数字世界</dt><dd><a href="https://ruichenniubi666.github.io/digital-world/" target="_blank" rel="noopener" style="color:var(--cyan)">ruichenniubi666.github.io/digital-world</a></dd>
         <dt>原站</dt><dd><a href="https://chenrui-portfolio.netlify.app" target="_blank" rel="noopener" style="color:var(--cyan)">chenrui-portfolio.netlify.app</a></dd>
       </dl>
       <a class="btn-link" href="https://chenrui-portfolio.netlify.app" target="_blank" rel="noopener">打开展示版作品集 →</a>
@@ -446,14 +778,13 @@
   var desktop = document.getElementById('desktop');
   var tbApps = document.getElementById('tbApps');
   var zTop = 10;
-  var openWins = {};   // id -> {el, btn}
+  var openWins = {};
 
   document.getElementById('enterBtn').addEventListener('click', function () {
     boot.style.display = 'none';
     desktop.hidden = false;
   });
 
-  // 时钟
   function tick() {
     var d = new Date();
     var hh = String(d.getHours()).padStart(2, '0');
@@ -476,7 +807,6 @@
     var el = document.getElementById('win-' + id);
     if (!el) return;
     if (!openWins[id]) {
-      // 首次打开：居中
       el.style.left = '50%'; el.style.top = '50%';
       el.style.transform = 'translate(-50%,-50%)';
       var btn = document.createElement('button');
@@ -488,7 +818,6 @@
       });
       tbApps.appendChild(btn);
       openWins[id] = { el: el, btn: btn };
-      // 关闭
       var close = el.querySelector('.win-close');
       if (close) close.addEventListener('click', function () {
         el.hidden = true;
@@ -533,7 +862,6 @@
     if (ic) openWin(ic.dataset.win);
   });
 
-  // 点窗口任意处置顶
   document.querySelectorAll('.window').forEach(function (w) {
     w.addEventListener('pointerdown', function () {
       var id = w.id.replace('win-', '');
