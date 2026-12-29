@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陈瑞 · 数字世界</title>
+<style>
+  :root{
+    --bg:#050912; --panel:#0a1526; --panel2:#0d1c33;
+    --line:rgba(56,189,248,.22); --line2:rgba(56,189,248,.5);
+    --cyan:#22d3ee; --blue:#3b82f6; --text:#dce8f7; --muted:#7a91ad;
+    --amber:#fbbf24; --green:#34d399;
+    --mono: ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+    --sans: "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:var(--sans); color:var(--text);
+    background:
+      radial-gradient(1100px 560px at 78% -12%, rgba(34,211,238,.13), transparent 62%),
+      radial-gradient(900px 520px at 6% 112%, rgba(59,130,246,.14), transparent 62%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .mono{font-family:var(--mono)}
+
+  /* ---------- 开场 ---------- */
+  .boot{
+    position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px;
+  }
+  .boot::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(56,189,248,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.07) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image: radial-gradient(closest-side at 50% 50%, #000 40%, transparent 100%);
+  }
+  .dialog{
+    position:relative; width:min(420px, 92vw);
+    background:linear-gradient(180deg,#0c1a2e,#08121f);
+    border:1px solid var(--line2);
+    box-shadow:0 0 0 1px rgba(0,0,0,.6), 0 24px 80px rgba(0,0,0,.55), 0 0 60px rgba(34,211,238,.12);
+  }
+  .dialog-bar{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:8px 12px; font-size:11px; letter-spacing:.14em; color:#9ed8f5;
+    background:linear-gradient(90deg, rgba(34,211,238,.22), rgba(34,211,238,.04));
+    border-bottom:1px solid var(--line);
+  }
+  .dialog-bar i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);font-style:normal}
+  .dialog-body{padding:26px 26px 24px; text-align:center}
+  .kicker{font-size:11px; letter-spacing:.18em; color:var(--cyan); opacity:.9}
+  .dialog-body h1{margin:10px 0 6px; font-size:26px; letter-spacing:.04em; font-weight:700}
+  .dialog-body p{margin:0 0 20px; color:var(--muted); font-size:13px}
+  .enter-btn{
+    width:100%; padding:11px 0; cursor:pointer; color:#02121c; font-weight:700; font-size:14px; letter-spacing:.08em;
+    background:linear-gradient(90deg,var(--cyan),#60a5fa);
+    border:0; box-shadow:0 0 24px rgba(34,211,238,.35);
+  }
+  .enter-btn:hover{filter:brightness(1.08)}
+
+  /* ---------- 桌面 ---------- */
+  .desktop{position:fixed; inset:0; overflow:hidden}
+  .desktop::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(56,189,248,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.055) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  .desktop::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.25;
+    background:repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 1px, transparent 1px 4px);
+  }
+  .hint{
+    position:absolute; top:18px; right:20px; font-size:11px; color:var(--muted);
+    letter-spacing:.08em;
+  }
+  .backdrop{
+    position:absolute; inset:0; display:grid; place-items:center; pointer-events:none;
+  }
+  .backdrop-inner{position:relative; text-align:center; transform:translateY(-8px)}
+  .backdrop .ring{
+    position:absolute; left:50%; top:50%; border:1px solid rgba(56,189,248,.16); border-radius:50%;
+    transform:translate(-50%,-50%);
+  }
+  .backdrop .r1{width:420px;height:420px}
+  .backdrop .r2{width:640px;height:640px;border-color:rgba(56,189,248,.08)}
+  .backdrop .title{
+    position:relative; font-family:var(--mono); font-size:clamp(38px, 6vw, 68px);
+    letter-spacing:.28em; color:rgba(148,205,235,.09); font-weight:700; white-space:nowrap;
+  }
+  .backdrop .sub{
+    position:relative; margin-top:10px; font-size:11px; letter-spacing:.5em; color:rgba(148,205,235,.2);
+  }
+  .win-body::-webkit-scrollbar{width:8px}
+  .win-body::-webkit-scrollbar-thumb{background:rgba(56,189,248,.3); border:2px solid #071120}
+  .win-body::-webkit-scrollbar-track{background:transparent}
+  .icons{
+    position:absolute; top:26px; left:22px; display:flex; flex-direction:column; gap:8px;
+    z-index:2;
+  }
+  .icon{
+    display:flex; align-items:center; gap:10px; width:168px; padding:8px 10px;
+    background:transparent; border:1px solid transparent; color:var(--text); cursor:pointer;
+    font-family:var(--sans); font-size:13px; text-align:left;
+  }
+  .icon:hover, .icon:focus-visible{background:rgba(34,211,238,.08); border-color:var(--line)}
+  .icon .glyph{
+    width:32px; height:32px; display:grid; place-items:center; flex:0 0 32px;
+    border:1px solid var(--line2); background:linear-gradient(135deg, rgba(34,211,238,.16), rgba(59,130,246,.08));
+    font-size:15px; color:var(--cyan);
+  }
+  .icon[data-win="ctrip"] .glyph{color:#fff; background:linear-gradient(135deg,#2563eb,#0ea5e9)}
+  .icon.pulse .glyph{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.55)}
+    50%{box-shadow:0 0 0 7px rgba(34,211,238,0)}
+  }
+
+  /* ---------- 任务栏 ---------- */
+  .taskbar{
+    position:absolute; left:0; right:0; bottom:0; height:42px; z-index:50;
+    display:flex; align-items:center; gap:10px; padding:0 12px;
+    background:rgba(6,14,26,.86); border-top:1px solid var(--line);
+    backdrop-filter:blur(8px);
+  }
+  .tb-brand{font-size:11px; letter-spacing:.14em; color:var(--cyan)}
+  .tb-apps{display:flex; gap:6px; flex:1; min-width:0; overflow:hidden}
+  .tb-app{
+    padding:5px 10px; font-size:12px; color:var(--text); background:rgba(34,211,238,.08);
+    border:1px solid var(--line); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    max-width:180px;
+  }
+  .tb-app.active{border-color:var(--line2); background:rgba(34,211,238,.16)}
+  .tb-right{display:flex; gap:12px; font-size:12px; color:var(--muted); white-space:nowrap}
+
+  /* ---------- 窗口 ---------- */
+  .window{
+    position:absolute; z-index:10; display:flex; flex-direction:column;
+    background:linear-gradient(180deg, var(--panel), #071120);
+    border:1px solid var(--line2);
+    box-shadow:0 0 0 1px rgba(0,0,0,.55), 0 18px 60px rgba(0,0,0,.55);
+    max-height:calc(100vh - 86px);
+  }
+  .window[hidden]{display:none}
+  .win-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:8px 10px; cursor:grab; user-select:none;
+    background:linear-gradient(90deg, rgba(34,211,238,.2), rgba(34,211,238,.03));
+    border-bottom:1px solid var(--line);
+  }
+  .win-title{font-size:11px; letter-spacing:.14em; color:#a9dcf6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .win-btns{display:flex; gap:6px}
+  .win-btns button{
+    width:22px; height:20px; border:1px solid var(--line); background:rgba(34,211,238,.06);
+    color:var(--text); font-size:11px; cursor:pointer; line-height:1;
+  }
+  .win-btns button:hover{background:rgba(239,68,68,.28); border-color:rgba(239,68,68,.6); color:#fff}
+  .win-body{overflow:auto; padding:18px 20px 22px; font-size:13px; line-height:1.65}
+
+  /* 携程窗口内容 */
+  #win-ctrip{width:min(940px, 94vw)}
+  .hero{display:flex; gap:14px; align-items:center; margin-bottom:16px; flex-wrap:wrap}
+  .hero-logo{
+    width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#2563eb,#0ea5e9); color:#fff; font-weight:800; font-size:19px;
+    border:1px solid rgba(125,211,252,.6);
+  }
+  .hero h2{margin:0; font-size:20px; letter-spacing:.02em}
+  .hero .role{color:var(--cyan); font-size:13px; margin-top:2px}
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-left:auto}
+  .chip{
+    font-size:11px; padding:4px 9px; border:1px solid var(--line); color:var(--muted);
+    background:rgba(34,211,238,.05); letter-spacing:.04em;
+  }
+  .chip b{color:var(--text); font-weight:600}
+  .sec{border-top:1px solid var(--line); padding-top:14px; margin-top:14px}
+  .sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:10px}
+  .sec-head .num{font-size:12px; color:var(--cyan); letter-spacing:.1em}
+  .sec-head h3{margin:0; font-size:14px; letter-spacing:.05em}
+  .sec-head em{font-style:normal; font-size:10px; color:var(--muted); letter-spacing:.16em; margin-left:6px}
+  .lead{color:#b9cbe0; margin:0 0 10px}
+  .goals{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
+  .goal{border:1px solid var(--line); padding:10px 12px; background:rgba(56,189,248,.04)}
+  .goal .k{font-size:12px; color:var(--cyan); margin-bottom:4px}
+  .goal .a{font-size:12px; color:var(--muted); line-height:1.55}
+  .grid2{display:grid; grid-template-columns:repeat(2, 1fr); gap:10px}
+  .card{border:1px solid var(--line); padding:10px 12px; background:rgba(13,28,51,.55)}
+  .card h4{margin:0 0 4px; font-size:13px; color:#e8f4ff}
+  .card p{margin:0; font-size:12px; color:var(--muted); line-height:1.6}
+  .chal{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); margin-bottom:8px}
+  .chal > div{padding:9px 12px; font-size:12px; line-height:1.6}
+  .chal .c{color:#fca5a5; border-right:1px solid var(--line); background:rgba(239,68,68,.05)}
+  .chal .c b, .chal .x b{display:block; font-size:10px; letter-spacing:.14em; opacity:.75; margin-bottom:2px; font-weight:600}
+  .chal .x{color:#bfe9ff; background:rgba(34,211,238,.05)}
+  .stats{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px}
+  .stat{border:1px solid var(--line); padding:12px; background:rgba(56,189,248,.04)}
+  .stat b{display:block; font-size:22px; color:#eaf7ff; letter-spacing:.01em; line-height:1.1}
+  .stat span{display:block; font-size:11px; color:var(--muted); margin-top:5px}
+  .quote{
+    border-left:2px solid var(--cyan); padding:8px 12px; background:rgba(34,211,238,.05);
+    color:#cfe7f7; font-size:12.5px;
+  }
+  .win-foot{display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:12px; border-top:1px solid var(--line)}
+  .win-foot a{color:var(--cyan); text-decoration:none; font-size:12px}
+  .win-foot a:hover{text-decoration:underline}
+  .win-foot .muted{font-size:11px; color:var(--muted)}
+
+  /* 轻量窗口 */
+  #win-project{width:min(620px,94vw)}
+  #win-agents{width:min(620px,94vw)}
+  #win-data{width:min(560px,94vw)}
+  #win-contact{width:min(460px,94vw)}
+  .kv{display:grid; grid-template-columns:96px 1fr; gap:6px 12px; font-size:12.5px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0}
+  .btn-link{
+    display:inline-block; margin-top:10px; padding:6px 12px; font-size:12px; color:#02121c;
+    background:linear-gradient(90deg,var(--cyan),#60a5fa); text-decoration:none; font-weight:600;
+  }
+
+  /* ---------- 移动端：把桌面变成列表 ---------- */
+  @media (max-width:760px){
+    body{overflow:auto}
+    .desktop{position:relative; min-height:100vh; padding-bottom:60px; overflow:visible}
+    .hint{display:none}
+    .icons{
+      position:static; padding:16px 14px 6px; display:grid; grid-template-columns:1fr 1fr; gap:8px;
+    }
+    .icon{width:auto; background:rgba(13,28,51,.6); border-color:var(--line)}
+    .tb-brand{display:none}
+    .window, #win-ctrip, #win-project, #win-agents, #win-data, #win-contact{
+      position:fixed; left:0!important; top:0!important; width:100vw!important; height:calc(100vh - 42px)!important;
+      max-height:none; z-index:60; transform:none!important;
+    }
+    .win-bar{cursor:default}
+    .goals,.grid2,.stats{grid-template-columns:1fr}
+    .chal{grid-template-columns:1fr}
+    .chal .c{border-right:0; border-bottom:1px solid var(--line)}
+    .chips{margin-left:0}
+    .taskbar{position:fixed}
+  }
+</style>
+</head>
+<body>
+
+<!-- 开场 -->
+<div class="boot" id="boot">
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="bootTitle">
+    <div class="dialog-bar"><span>CHENRUI.OS</span><i></i></div>
+    <div class="dialog-body">
+      <div class="kicker mono">// SYSTEM READY</div>
+      <h1 id="bootTitle">陈瑞 · 数字世界</h1>
+      <p>运营 / AI 产品 · 2027 届 · 上海</p>
+      <button class="enter-btn mono" id="enterBtn">ENTER →</button>
+    </div>
+  </div>
+</div>
+
+<!-- 桌面 -->
+<div class="desktop" id="desktop" hidden>
+  <div class="hint mono">点击图标打开窗口 · 可拖动 · 任务栏可切回</div>
+
+  <div class="backdrop" aria-hidden="true">
+    <div class="backdrop-inner">
+      <span class="ring r1"></span><span class="ring r2"></span>
+      <div class="title">CHENRUI</div>
+      <div class="sub mono">OPERATIONS × AI · 2027</div>
+    </div>
+  </div>
+
+  <div class="icons" id="icons">
+    <button class="icon pulse" data-win="ctrip"><span class="glyph">✈</span><span>携程 · 体验</span></button>
+    <button class="icon" data-win="project"><span class="glyph">◎</span><span>行程体检 · AI 产品</span></button>
+    <button class="icon" data-win="agents"><span class="glyph">⚙</span><span>Agent 工具</span></button>
+    <button class="icon" data-win="data"><span class="glyph">▤</span><span>数据面板</span></button>
+    <button class="icon" data-win="contact"><span class="glyph">✉</span><span>联系我</span></button>
+  </div>
+
+  <!-- 携程（完整版） -->
+  <section class="window" id="win-ctrip" data-title="携程 · CTrip" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">EXPERIENCE 01 / CTRIP</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <div class="hero">
+        <div class="hero-logo">携</div>
+        <div>
+          <h2>携程集团 Trip.com Group</h2>
+          <div class="role">产品运营（AIGC 社媒）· 机票产品部</div>
+        </div>
+        <div class="chips">
+          <span class="chip mono">2026.08 — 至今</span>
+          <span class="chip mono">小红书矩阵 <b>30</b> 账号</span>
+          <span class="chip mono">上海</span>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">01</span><h3>业务背景<em>CONTEXT</em></h3></div>
+        <p class="lead">携程机票的小红书内容矩阵：官方账号 + 矩阵账号共同承担站外引流，把曝光导回站内领券、出票。矩阵与投放的全部工作，按三条团队级目标拆到账号、词包与笔记层面。</p>
+        <div class="goals">
+          <div class="goal"><div class="k mono">GOAL 01 · 国际票量 +20%</div><div class="a">矩阵内容供给 + 919 大促统筹 + 每日投放上架，保障「发布即可投」。</div></div>
+          <div class="goal"><div class="k mono">GOAL 02 · 欧洲渗透 3.52% → 5%</div><div class="a">欧洲航线 SPU 单独绑定（逐条判定欧洲笔记）+ 欧洲好价航线内容选题。</div></div>
+          <div class="goal"><div class="k mono">GOAL 03 · 投放 ROI &gt; 1.2</div><div class="a">换端上架不漏投 + 周度关键词透视 + 按 7 日窗口复盘，输出加投 / 停投建议。</div></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">02</span><h3>工作职责<em>RESPONSIBILITIES</em></h3></div>
+        <div class="grid2">
+          <div class="card"><h4>内容矩阵策略</h4><p>按站外引流 UV 与下单率对账号动态分级，选题、流量、置顶资源向高产出倾斜；每周拆解竞对 300+ 互动帖，沉淀封面与货品打法。</p></div>
+          <div class="card"><h4>付费投流承接</h4><p>每日新增笔记当日上架（聚光三级 SPU 绑定、代理绑定与链接回传）；周度透视关键词数据（消费 / 搜索 / CTR / CVR），按 7 日窗口复盘 ROI。</p></div>
+          <div class="card"><h4>评论巡检 Agent（自研）</h4><p>30 个账号每日 2 次定时采集评论与置顶状态，LLM 按 P0 / P1 / P2 分级生成回复草稿，增量处理、互评排除、敏感回复人工确认。</p></div>
+          <div class="card"><h4>AI 数字人 · 新增长点 0→1</h4><p>自建场景素材库，把导演稿、分镜与口播结构沉淀成提示词模板，固化口播 / 营销号 / 剧情 / 动漫四类脚本线，形成可复用的生产 SOP。</p></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">03</span><h3>挑战与动作<em>CHALLENGES &amp; ACTIONS</em></h3></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>5 个官方账号产出差异大，资源平均分配</div><div class="x"><b>ACTION</b>按 UV 与下单率建立动态分级（头部 UV 2873 / 下单率 16.8%，标杆 23.4%），资源向高产出倾斜</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>笔记发布后没有投放承接，只能吃自然流量</div><div class="x"><b>ACTION</b>每日新增笔记当日上架；把换端与复盘做成自助检查台（拖入 CSV 自动出清单，本地计算不上传）</div></div>
+        <div class="chal"><div class="c"><b>CHALLENGE</b>30 个账号评论区靠人工翻，漏检且响应慢</div><div class="x"><b>ACTION</b>自研巡检 Agent 每日 2 次巡检、分级出草稿；首轮即发现 17 个账号缺失置顶自评并推动补齐</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">04</span><h3>工作成果<em>OUTCOMES</em></h3></div>
+        <div class="stats">
+          <div class="stat"><b>36 篇</b><span>919 大促统筹笔记（大额券 / 抽奖 20 篇）</span></div>
+          <div class="stat"><b>23.7%</b><span>引流渠道下单率；爆款单篇 32.9%</span></div>
+          <div class="stat"><b>1174 张</b><span>预热期带票；机酒佣金约 2.5 万元</span></div>
+          <div class="stat"><b>300+</b><span>每周拆解竞对互动帖</span></div>
+          <div class="stat"><b>30 个</b><span>账号纳入每日 2 次巡检</span></div>
+          <div class="stat"><b>17 个</b><span>账号补齐缺失的置顶自评</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-head"><span class="num mono">05</span><h3>工作反思<em>REFLECTION</em></h3></div>
+        <div class="quote">重复动作交给规则和 Agent：投放上架、评论巡检、竞品监测都沉淀成 SOP 或工具；模型负责抽取和起草，判断留给规则与人。</div>
+      </div>
+
+      <div class="win-foot">
+        <span class="muted mono">完整图文版见原站</span>
+        <a href="https://chenrui-portfolio.netlify.app/ctrip.html" target="_blank" rel="noopener">查看完整案例 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行程体检 -->
+  <section class="window" id="win-project" data-title="行程体检" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">WORKS / ITINERARY CHECKUP</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <h2 style="margin:0 0 4px;font-size:18px">行程体检 Web App</h2>
+      <p class="lead">把旅行攻略整段贴进来，30 秒验出误机、暴走、超预算，并给出改法。2026 Qoder 高校创造力大赛（阿里云 × 英伟达）LifeHack 赛道，3 人团队，我负责产品定义、AI 链路与上线。</p>
+      <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+        <div class="stat"><b>30s</b><span>短帖 2–4 秒出报告</span></div>
+        <div class="stat"><b>45/25/30</b><span>时间 / 体力 / 预算 权重</span></div>
+        <div class="stat"><b>59 分</b><span>基准行程回归口径</span></div>
+      </div>
+      <p class="lead" style="margin-top:12px">「抽取交给模型、判分交给规则」三段式流水线：模型只负责把自由文本抽成结构化行程，评分是纯函数；缺项自动按比例重分配权重，补齐的时间标注「系统补充」。</p>
+      <div class="win-foot" style="margin-top:14px">
+        <span class="muted mono">PRD · 验收标准 · 失败态设计</span>
+        <a href="https://chenrui-portfolio.netlify.app/project-itinerary.html" target="_blank" rel="noopener">查看项目详情 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agent 工具 -->
+  <section class="window" id="win-agents" data-title="Agent 工具" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">WORKS / AGENTS</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <p class="lead">两个自研小工具，把每天重复的运营动作转成自动化。</p>
+      <div class="grid2">
+        <div class="card"><h4>评论巡检 Agent</h4><p>30 个账号每日 2 次采集评论与置顶状态，LLM 按 P0 / P1 / P2 分级并生成回复草稿，敏感回复人工确认后发布。</p></div>
+        <div class="card"><h4>投流自助检查台</h4><p>拖入聚光 CSV 自动出换端清单、复盘与高潜词，纯本地计算、不上传数据，团队可自助使用。</p></div>
+      </div>
+      <div class="win-foot">
+        <span class="muted mono">HITL · 增量处理 · 审计留痕</span>
+        <a href="https://chenrui-portfolio.netlify.app/agents.html" target="_blank" rel="noopener">查看 Agent 页 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据面板 -->
+  <section class="window" id="win-data" data-title="数据面板" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">DATA PANEL</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <p class="lead">几组来自简历的关键数字。</p>
+      <div class="stats" style="grid-template-columns:repeat(2,1fr)">
+        <div class="stat"><b>100W+</b><span>矩阵月均曝光</span></div>
+        <div class="stat"><b>×8</b><span>AI 内容 Workflow 人效提升</span></div>
+        <div class="stat"><b>+25%</b><span>留资量环比提升</span></div>
+        <div class="stat"><b>+40%</b><span>内推转化提升</span></div>
+        <div class="stat"><b>68%</b><span>会员复购率</span></div>
+        <div class="stat"><b>1:5.8</b><span>A/B 测试组 ROI</span></div>
+      </div>
+      <div class="win-foot">
+        <span class="muted mono">口径见各案例页</span>
+        <a href="https://chenrui-portfolio.netlify.app/data.html" target="_blank" rel="noopener">查看数据页 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系我 -->
+  <section class="window" id="win-contact" data-title="联系我" hidden>
+    <header class="win-bar">
+      <span class="win-title mono">CONTACT</span>
+      <div class="win-btns"><button class="win-close" aria-label="关闭">✕</button></div>
+    </header>
+    <div class="win-body">
+      <dl class="kv">
+        <dt>电话</dt><dd>13222172477</dd>
+        <dt>邮箱</dt><dd>2801506588@qq.com</dd>
+        <dt>坐标</dt><dd>上海 · 2027 届本科 · 可随时到岗</dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/ruichenniubi666" target="_blank" rel="noopener" style="color:var(--cyan)">github.com/ruichenniubi666</a></dd>
+        <dt>原站</dt><dd><a href="https://chenrui-portfolio.netlify.app" target="_blank" rel="noopener" style="color:var(--cyan)">chenrui-portfolio.netlify.app</a></dd>
+      </dl>
+      <a class="btn-link" href="https://chenrui-portfolio.netlify.app" target="_blank" rel="noopener">打开展示版作品集 →</a>
+    </div>
+  </section>
+
+  <!-- 任务栏 -->
+  <div class="taskbar">
+    <div class="tb-brand mono">◈ CHENRUI.OS</div>
+    <div class="tb-apps" id="tbApps"></div>
+    <div class="tb-right mono"><span id="clock">--:--</span><span id="date"></span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var boot = document.getElementById('boot');
+  var desktop = document.getElementById('desktop');
+  var tbApps = document.getElementById('tbApps');
+  var zTop = 10;
+  var openWins = {};   // id -> {el, btn}
+
+  document.getElementById('enterBtn').addEventListener('click', function () {
+    boot.style.display = 'none';
+    desktop.hidden = false;
+  });
+
+  // 时钟
+  function tick() {
+    var d = new Date();
+    var hh = String(d.getHours()).padStart(2, '0');
+    var mm = String(d.getMinutes()).padStart(2, '0');
+    document.getElementById('clock').textContent = hh + ':' + mm;
+    document.getElementById('date').textContent = d.getFullYear() + '.' +
+      String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 20000);
+
+  function focusWin(id) {
+    var w = openWins[id]; if (!w) return;
+    zTop += 1; w.el.style.zIndex = zTop;
+    Object.keys(openWins).forEach(function (k) {
+      openWins[k].btn.classList.toggle('active', k === id);
+    });
+  }
+
+  function openWin(id) {
+    var el = document.getElementById('win-' + id);
+    if (!el) return;
+    if (!openWins[id]) {
+      // 首次打开：居中
+      el.style.left = '50%'; el.style.top = '50%';
+      el.style.transform = 'translate(-50%,-50%)';
+      var btn = document.createElement('button');
+      btn.className = 'tb-app mono';
+      btn.textContent = el.dataset.title || id;
+      btn.addEventListener('click', function () {
+        if (el.hidden) { el.hidden = false; focusWin(id); }
+        else focusWin(id);
+      });
+      tbApps.appendChild(btn);
+      openWins[id] = { el: el, btn: btn };
+      // 关闭
+      var close = el.querySelector('.win-close');
+      if (close) close.addEventListener('click', function () {
+        el.hidden = true;
+        btn.classList.remove('active');
+      });
+      makeDraggable(el);
+    }
+    el.hidden = false;
+    focusWin(id);
+    document.querySelectorAll('.icon').forEach(function (ic) {
+      if (ic.dataset.win === id) ic.classList.remove('pulse');
+    });
+  }
+
+  function makeDraggable(win) {
+    var bar = win.querySelector('.win-bar');
+    if (!bar) return;
+    var sx = 0, sy = 0, ox = 0, oy = 0, dragging = false;
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      if (window.matchMedia('(max-width:760px)').matches) return;
+      dragging = true;
+      var r = win.getBoundingClientRect();
+      win.style.transform = 'none';
+      win.style.left = r.left + 'px';
+      win.style.top = r.top + 'px';
+      ox = r.left; oy = r.top;
+      sx = e.clientX; sy = e.clientY;
+      bar.setPointerCapture(e.pointerId);
+    });
+    bar.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      win.style.left = (ox + e.clientX - sx) + 'px';
+      win.style.top = (oy + e.clientY - sy) + 'px';
+    });
+    bar.addEventListener('pointerup', function () { dragging = false; });
+    bar.addEventListener('pointercancel', function () { dragging = false; });
+  }
+
+  document.getElementById('icons').addEventListener('click', function (e) {
+    var ic = e.target.closest('.icon');
+    if (ic) openWin(ic.dataset.win);
+  });
+
+  // 点窗口任意处置顶
+  document.querySelectorAll('.window').forEach(function (w) {
+    w.addEventListener('pointerdown', function () {
+      var id = w.id.replace('win-', '');
+      if (openWins[id]) focusWin(id);
+    });
+  });
+})();
+</script>
+</body>
+</html>
